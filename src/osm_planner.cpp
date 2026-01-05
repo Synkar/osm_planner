@@ -69,15 +69,6 @@ namespace osm_planner {
 
             initialized_ros = true;
 
-            //Debug param
-            int set_origin_pose;
-            double origin_lat, origin_lon,origin_bearing,origin_altitude;
-            n.param<int>("set_origin_pose", set_origin_pose, 0);
-            n.param<double>("origin_latitude", origin_lat, 0);
-            n.param<double>("origin_longitude",origin_lon, 0);
-            n.param<double>("origin_bearing",origin_bearing, 0);
-            n.param<double>("origin_altitude",origin_altitude, 0);
-            
             // Get params for map and parse
             //source of map
             std::string file = "skuska.osm";
@@ -99,26 +90,6 @@ namespace osm_planner {
             localization_target_->setFootwayWidth(footway_width);
 
             map->parse();
-
-            // Find origin and set them
-            Parser::OSM_NODE origin;
-            // TODO param FROM_SERVICE uz nie je supportovany
-            switch (set_origin_pose) {
-                case FIRST_POINT:
-                    map->setStartPoint(0);
-                    break;
-                case RANDOM_POINT:
-                    map->setRandomStartPoint();
-                    break;
-                case FROM_PARAM:
-                    // Parse map and set origin
-                    map->getCalculator()->setOrigin(origin_lat, origin_lon);
-                    break;
-                default:
-                    ROS_ERROR("Bad value of param set_origin_pose");
-                  //  throw std::exception("Bad value of param set_origin_pose");
-            }
-
             map->publishRouteNetwork();
             ROS_INFO("OSM planner: Initialized. Waiting for request of plan...");
         }
