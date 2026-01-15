@@ -55,7 +55,7 @@ namespace osm_planner {
         }
         osm_planner::coordinates_converters::GeoNode ltp_origin = {ltp_origin_lat, ltp_origin_lng, ltp_origin_alt};
         coordinatesConverter = std::make_shared<coordinates_converters::WGS84Elipsoid>(map_frame, earth_frame, ltp_origin);
-
+        coordinatesConverter->setOrigin(ltp_origin_lat, ltp_origin_lng);
        //Publishers for visualization
        position_marker_pub = n.advertise<visualization_msgs::Marker>("position_marker", 5);
        target_marker_pub = n.advertise<visualization_msgs::Marker>("target_marker", 1);
